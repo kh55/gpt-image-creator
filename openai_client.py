@@ -73,6 +73,11 @@ def generate_images(prompt, size, quality, n, client=None):
     except Exception as e:
         raise _map_error(e)
 
+    if not result.data:
+        raise ImageGenerationError(
+            "画像データを取得できませんでした", status=502
+        )
+
     images = []
     for item in result.data:
         b64 = getattr(item, "b64_json", None)
