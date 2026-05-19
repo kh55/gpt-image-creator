@@ -13,3 +13,6 @@ venv/
 
 # OS
 .DS_Store
+
+# Claude Code 設定（ローカル環境固有）
+.claude/
