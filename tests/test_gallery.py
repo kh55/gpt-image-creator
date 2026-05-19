@@ -50,3 +50,8 @@ def test_new_id_format_and_unique():
     b = gallery.new_id()
     assert re.fullmatch(r"\d{8}-\d{6}-[0-9a-f]{4}", a)
     assert a != b
+
+
+def test_read_invalid_utf8_returns_empty(tmp_path):
+    (tmp_path / "gallery.json").write_bytes(b"\xff\xfe invalid")
+    assert gallery.read_gallery(tmp_path) == []
