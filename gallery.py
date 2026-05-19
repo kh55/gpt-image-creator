@@ -17,7 +17,7 @@ def read_gallery(output_dir):
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-    except (json.JSONDecodeError, OSError):
+    except (ValueError, OSError):
         return []
     if not isinstance(data, list):
         return []
@@ -38,9 +38,13 @@ def append_entry(output_dir, entry):
     entries.append(entry)
     path = gallery_path(out)
     tmp = path.parent / (path.name + ".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(entries, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, path)
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(entries, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def new_id(now=None):
