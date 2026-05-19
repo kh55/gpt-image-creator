@@ -30,11 +30,13 @@ def test_bad_quality_400(client):
         "/api/generate", json={"prompt": "cat", "quality": "ultra"}
     )
     assert r.status_code == 400
+    assert "error" in r.json()
 
 
 def test_bad_n_400(client):
     r = client.post("/api/generate", json={"prompt": "cat", "n": 9})
     assert r.status_code == 400
+    assert "error" in r.json()
 
 
 def test_generate_success(client, tmp_path, monkeypatch):

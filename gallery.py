@@ -27,6 +27,7 @@ def read_gallery(output_dir):
 def list_gallery(output_dir):
     """追加逆順（新しい順）でエントリを返す。"""
     entries = read_gallery(output_dir)
+    # append_entry は常に末尾追記のため、reversed が時系列の新しい順と等価
     return list(reversed(entries))
 
 

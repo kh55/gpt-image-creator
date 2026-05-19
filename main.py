@@ -18,6 +18,7 @@ load_dotenv()
 OUTPUT_DIR = Path("output")
 STATIC_DIR = Path("static")
 
+# gpt-image-1 が受け付ける値（2026-05 時点。OpenAI 側の対応値変更時はここを更新）
 ALLOWED_SIZES = {"1024x1024", "1024x1536", "1536x1024"}
 ALLOWED_QUALITIES = {"low", "medium", "high", "auto"}
 
@@ -80,6 +81,7 @@ def generate(req: GenerateRequest):
                 f.write(data)
             files.append(fname)
     except OSError:
+        # 部分書き込みファイルは残りうるが gallery には登録されない（個人ツール許容）
         raise HTTPException(status_code=500, detail="画像の保存に失敗しました")
 
     entry = {
@@ -89,14 +91,17 @@ def generate(req: GenerateRequest):
         "model": "gpt-image-1",
         "size": req.size,
         "quality": req.quality,
-        "n": req.n,
+        "n": len(files),
         "output_format": "png",
         "files": files,
     }
     if usage is not None:
         entry["usage"] = usage
 
-    gallery.append_entry(OUTPUT_DIR, entry)
+    try:
+        gallery.append_entry(OUTPUT_DIR, entry)
+    except OSError:
+        raise HTTPException(status_code=500, detail="ギャラリーの保存に失敗しました")
     return entry
 
 
