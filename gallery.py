@@ -25,9 +25,9 @@ def read_gallery(output_dir):
 
 
 def list_gallery(output_dir):
-    """id 降順（新しい順）でエントリを返す。"""
+    """追加逆順（新しい順）でエントリを返す。"""
     entries = read_gallery(output_dir)
-    return sorted(entries, key=lambda e: e.get("id", ""), reverse=True)
+    return list(reversed(entries))
 
 
 def append_entry(output_dir, entry):
