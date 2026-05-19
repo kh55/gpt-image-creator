@@ -86,3 +86,10 @@ def test_gallery_endpoint_newest_first(client, monkeypatch):
     assert r.status_code == 200
     prompts = [e["prompt"] for e in r.json()]
     assert prompts == ["second", "first"]
+
+
+def test_index_served(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "<title" in r.text
