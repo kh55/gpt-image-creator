@@ -116,3 +116,12 @@ def test_missing_api_key_raises(monkeypatch):
         )
     assert ei.value.status == 500
     assert "OPENAI_API_KEY" in ei.value.message
+
+
+def test_none_data_raises():
+    client = FakeClient(FakeImages(result=SimpleNamespace(data=None, usage=None)))
+    with pytest.raises(openai_client.ImageGenerationError) as ei:
+        openai_client.generate_images(
+            prompt="x", size="1024x1024", quality="auto", n=1, client=client
+        )
+    assert ei.value.status == 502
