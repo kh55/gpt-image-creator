@@ -93,3 +93,4 @@ def test_index_served(client):
     assert r.status_code == 200
     assert "text/html" in r.headers["content-type"]
     assert "<title" in r.text
+    assert "画像ジェネレーター" in r.text

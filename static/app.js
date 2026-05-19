@@ -48,6 +48,7 @@ function createCard(entry) {
 async function loadGallery() {
   try {
     const res = await fetch("/api/gallery");
+    if (!res.ok) return;
     const entries = await res.json();
     galleryBox.replaceChildren(...entries.map(createCard));
   } catch (e) {
@@ -68,7 +69,7 @@ form.addEventListener("submit", async (ev) => {
         prompt: document.getElementById("prompt").value,
         size: document.getElementById("size").value,
         quality: document.getElementById("quality").value,
-        n: Number(document.getElementById("n").value),
+        n: Number(document.getElementById("n").value) || 1,
       }),
     });
     const data = await res.json();
