@@ -1,0 +1,15 @@
+# 環境変数（APIキー）
+.env
+
+# 実行時生成（生成画像・履歴）
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+.DS_Store
