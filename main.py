@@ -110,6 +110,10 @@ def get_gallery():
     return gallery.list_gallery(OUTPUT_DIR)
 
 
+# StaticFiles は存在しないディレクトリを毎リクエストで stat して 500 を
+# 出すため、画像配信ディレクトリを起動時に必ず用意する。
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 app.mount(
     "/images",
     StaticFiles(directory=str(OUTPUT_DIR), check_dir=False),
