@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像ジェネレーター</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>画像ジェネレーター</h1>
+
+  <div id="error" class="error hidden"></div>
+
+  <form id="gen-form">
+    <label>プロンプト
+      <textarea id="prompt" rows="3" required></textarea>
+    </label>
+    <div class="controls">
+      <label>サイズ
+        <select id="size">
+          <option value="1024x1024">1024x1024（正方形）</option>
+          <option value="1024x1536">1024x1536（縦長）</option>
+          <option value="1536x1024">1536x1024（横長）</option>
+        </select>
+      </label>
+      <label>品質
+        <select id="quality">
+          <option value="auto">auto</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+      </label>
+      <label>枚数
+        <input id="n" type="number" min="1" max="4" value="1">
+      </label>
+    </div>
+    <button id="submit" type="submit">生成</button>
+  </form>
+
+  <section>
+    <h2>結果</h2>
+    <div id="result" class="grid"></div>
+  </section>
+
+  <section>
+    <h2>履歴</h2>
+    <div id="gallery" class="grid"></div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
